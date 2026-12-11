@@ -29,4 +29,11 @@ export function unlocked(schedule: Schedule, now: number): bigint {
   return (schedule.total * elapsed) / span;
 }
 
+/** True when now is strictly before the cliff (unlocked is 0). Nothing is unlocked on chain. */
+export function isBeforeCliff(schedule: Schedule, now: number): boolean {
+  assertSchedule(schedule);
+  if (!Number.isInteger(now)) throw new Error("now must be an integer");
+  return now < schedule.cliff && unlocked(schedule, now) === 0n;
+}
+
 export const SAMPLE_SCHEDULE: Schedule = { start: 0, cliff: 100, end: 200, total: 1000n };
