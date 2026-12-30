@@ -4,7 +4,7 @@ import { previewAnnounce, previewWithdraw } from "./balance";
 describe("deposit balance that survived v2", () => {
   it("opens a supported symbol and ignores a second announce", () => {
     expect(previewAnnounce(true, false)).toEqual({ ok: true, action: "announcedepo", effect: "opened" });
-    expect(previewAnnounce(true, true).effect).toBe("already");
+    expect(previewAnnounce(true, true)).toEqual({ ok: true, action: "announcedepo", effect: "already" });
     expect(previewAnnounce(false, false)).toEqual({ ok: false, reason: "The specified symbol is not supported" });
   });
 
